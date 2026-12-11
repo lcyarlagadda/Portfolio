@@ -8,25 +8,25 @@
   --bg-tertiary: #e5e7eb;
   --bg-card: #f9fafb;
   --bg-navbar: rgba(249, 250, 251, 0.98);
-  
+
   --text-primary: #000000;
   --text-secondary: #374151;
   --text-tertiary: #4b5563;
   --text-inverse: #ffffff;
-  
+
   --accent-primary: #4b5563;
   --accent-secondary: #374151;
   --accent-gradient-start: #4b5563;
   --accent-gradient-end: #374151;
-  
+
   --border-color: #d1d5db;
   --border-hover: #9ca3af;
-  
+
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
   --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.12);
   --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.18);
   --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.22);
-  
+
   --particle-color: rgba(75, 85, 99, 0.5);
   --glow-color: rgba(75, 85, 99, 0.4);
 }
@@ -96,17 +96,17 @@ select:focus-visible {
   --bg-tertiary: #334155;
   --bg-card: #1e293b;
   --bg-navbar: rgba(15, 23, 42, 0.98);
-  
+
   --text-primary: #ffffff;
   --text-secondary: #cbd5e0;
   --text-tertiary: #94a3b8;
   --text-inverse: #0f172a;
-  
+
   --accent-primary: #94a3b8;
   --accent-secondary: #cbd5e0;
   --accent-gradient-start: #94a3b8;
   --accent-gradient-end: #64748b;
-  
+
   --border-color: #334155;
   --border-hover: #475569;
   
@@ -601,8 +601,8 @@ html {
   right: -15px;
   bottom: -15px;
   background: linear-gradient(135deg, 
-    rgba(100, 116, 139, 0.6), 
-    rgba(71, 85, 105, 0.5), 
+    rgba(100, 116, 139, 0.6),
+    rgba(71, 85, 105, 0.5),
     rgba(148, 163, 184, 0.4));
   opacity: 0.7;
   z-index: 0;
@@ -613,8 +613,8 @@ html {
 
 [data-theme="dark"] .liquid-blob {
   background: linear-gradient(135deg, 
-    rgba(30, 41, 59, 0.8), 
-    rgba(51, 65, 85, 0.7), 
+    rgba(30, 41, 59, 0.8),
+    rgba(51, 65, 85, 0.7),
     rgba(71, 85, 105, 0.6));
   opacity: 0.8;
 }
@@ -867,6 +867,72 @@ html {
 .hero-relocation{
   font-size:0.6rem;
   color: var(--accent-primary);
+}
+
+/* ---------- Quirky touches ---------- */
+
+/* Waving hand next to the name */
+.wave {
+  display: inline-block;
+  margin-left: 0.3em;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s 2.4s ease-in-out 2;
+  cursor: default;
+}
+
+.hero-title:hover .wave {
+  animation: wave 1.2s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* Tilted sticker under the hero subtitle */
+.hero-sticker {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 6px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+  border: 2px dashed var(--border-hover);
+  border-radius: 999px;
+  opacity: 0;
+  transform: rotate(-3deg) scale(0.6);
+  animation: stickerPop 0.5s 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+}
+
+.hero-sticker:hover {
+  transform: rotate(3deg) scale(1.08);
+}
+
+@keyframes stickerPop {
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+/* Skill icons wiggle on hover */
+.skill-item:hover .skill-icon i,
+.skill-item:hover .skill-icon svg {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-6deg); }
 }
 
 .hero-relocation::before {
@@ -3372,4 +3438,341 @@ body {
     height: 40px;
     font-size: 0.9rem;
   }
+}
+/* ---------- Quirky cosmetics ---------- */
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent-primary) 0 8px,
+    var(--accent-secondary) 8px 16px
+  );
+  z-index: 10000;
+  pointer-events: none;
+}
+
+/* Graph-paper hero card */
+.hero-box {
+  background-image:
+    linear-gradient(var(--border-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Highlighter-marker swipe behind the role */
+.highlight {
+  position: relative;
+  padding: 0 0.2em;
+  margin: 0 -0.1em;
+  border-radius: 0.3em 0.15em 0.35em 0.2em;
+  background-image: linear-gradient(
+    104deg,
+    transparent 0.4em,
+    var(--marker) 0.5em,
+    var(--marker) calc(100% - 0.5em),
+    transparent calc(100% - 0.4em)
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 72%;
+  background-position: 0 70%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: highlightSwipe 0.9s 2.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes highlightSwipe {
+  to { background-size: 100% 72%; }
+}
+
+/* Hard "sticker" shadows and playful tilts on hover */
+.project-card:hover,
+.contact-card:hover {
+  box-shadow: 6px 6px 0 var(--accent-secondary);
+}
+
+.project-card:nth-child(odd):hover,
+.contact-card:nth-child(odd):hover {
+  transform: translateY(-8px) rotate(-1.5deg);
+}
+
+.project-card:nth-child(even):hover,
+.contact-card:nth-child(even):hover {
+  transform: translateY(-8px) rotate(1.5deg);
+}
+
+.skill-card:hover {
+  box-shadow: 6px 6px 0 var(--accent-secondary);
+}
+
+/* Tech tags pop and tilt */
+.tech-tag {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tech-tag:nth-child(odd):hover {
+  transform: rotate(-4deg) scale(1.1);
+}
+
+.tech-tag:nth-child(even):hover {
+  transform: rotate(4deg) scale(1.1);
+}
+
+/* Profile photo slowly morphs like a blob */
+.profile-pic {
+  animation: blobMorph 12s ease-in-out infinite;
+}
+
+@keyframes blobMorph {
+  0%, 100% { border-radius: 50%; }
+  25% { border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%; }
+  50% { border-radius: 45% 55% 42% 58% / 55% 45% 58% 42%; }
+  75% { border-radius: 52% 48% 60% 40% / 42% 58% 48% 52%; }
+}
+
+/* Experience and education rows get a bouncy nudge */
+.experience-item:hover .job-title {
+  display: inline-block;
+  animation: nudge 0.4s ease-out;
+}
+
+@keyframes nudge {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+/* ---------- Stationery textures (pairs with the hero graph paper) ---------- */
+
+/* Dot-grid paper behind the skills section */
+.skills-section {
+  background-image: radial-gradient(var(--border-hover) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+/* Large graph paper behind the projects section */
+.projects-section {
+  background-image:
+    linear-gradient(var(--border-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Timeline for Work and Education */
+.experience-list {
+  position: relative;
+  padding-left: 36px;
+}
+
+.experience-list::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 9px;
+  border-left: 2px dashed var(--border-hover);
+}
+
+.experience-item {
+  position: relative;
+}
+
+.experience-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 26px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 3px solid var(--accent-primary);
+  transition: background-color 0.3s ease, transform 0.3s ease, left 0.3s ease;
+}
+
+/* Hover shifts the row left by 15px, so keep the dot on the line */
+.experience-item:hover::before {
+  left: -19px;
+  background-color: var(--accent-primary);
+  transform: scale(1.2);
+}
+
+/* Current role: filled dot with a soft pulse */
+#experience .experience-item:first-child::before {
+  background-color: var(--accent-primary);
+  animation: timelinePulse 2s ease-out infinite;
+}
+
+@keyframes timelinePulse {
+  0% { box-shadow: 0 0 0 0 var(--glow-color); }
+  70% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* Washi tape holding the hero card and contact cards */
+.hero-box,
+.contact-card {
+  position: relative;
+}
+
+.hero-box::before,
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 96px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(75, 85, 99, 0.35) 0 6px,
+    rgba(156, 163, 175, 0.25) 6px 12px
+  );
+  border-left: 2px dotted rgba(255, 255, 255, 0.6);
+  border-right: 2px dotted rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-box::before {
+  right: 36px;
+  transform: rotate(4deg);
+}
+
+.contact-card::before {
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  margin-left: -32px;
+  transform: rotate(-3deg);
+}
+
+.contact-card:nth-child(2)::before {
+  transform: rotate(3deg);
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(209, 213, 219, 0.5) 0 6px,
+    rgba(75, 85, 99, 0.25) 6px 12px
+  );
+}
+
+.contact-card:nth-child(3)::before {
+  transform: rotate(-1deg);
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(156, 163, 175, 0.3) 0 6px,
+    rgba(107, 114, 128, 0.35) 6px 12px
+  );
+}
+
+/* ---------- Marker-yellow accents (used sparingly) ---------- */
+:root {
+  --marker: rgba(253, 224, 71, 0.65);
+  --marker-solid: #fde047;
+}
+
+[data-theme="dark"] {
+  --marker: rgba(234, 179, 8, 0.45);
+  --marker-solid: #eab308;
+}
+
+/* Text selection looks like a highlighter */
+::selection {
+  background-color: var(--marker);
+  color: var(--text-primary);
+}
+
+/* Scroll progress bar: grey with a yellow stripe */
+.scroll-progress {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent-primary) 0 8px,
+    var(--marker-solid) 8px 16px
+  );
+}
+
+/* Hero washi tape in yellow */
+.hero-box::before {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(253, 224, 71, 0.55) 0 6px,
+    rgba(253, 224, 71, 0.3) 6px 12px
+  );
+}
+
+/* Middle contact card gets yellow tape too */
+.contact-card:nth-child(2)::before {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(253, 224, 71, 0.55) 0 6px,
+    rgba(253, 224, 71, 0.3) 6px 12px
+  );
+}
+
+/* Current role dot glows yellow */
+#experience .experience-item:first-child::before {
+  background-color: var(--marker-solid);
+  animation-name: timelinePulseMarker;
+}
+
+@keyframes timelinePulseMarker {
+  0% { box-shadow: 0 0 0 0 var(--marker); }
+  70% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---------- Highlighter colors for the Get in Touch cards ---------- */
+:root {
+  --marker-yellow: #fde047;
+  --marker-pink: #f9a8d4;
+  --marker-mint: #86efac;
+  --marker-peach: #fdba74;
+}
+
+[data-theme="dark"] {
+  --marker-yellow: #eab308;
+  --marker-pink: #ec4899;
+  --marker-mint: #22c55e;
+  --marker-peach: #f97316;
+}
+
+/* Contact cards: each has its own tape color and hover shadow */
+.contact-card:nth-child(1)::before {
+  background: repeating-linear-gradient(45deg, var(--marker-pink) 0 6px, transparent 6px 12px);
+  opacity: 0.7;
+}
+.contact-card:nth-child(2)::before {
+  background: repeating-linear-gradient(45deg, var(--marker-yellow) 0 6px, transparent 6px 12px);
+  opacity: 0.7;
+}
+.contact-card:nth-child(3)::before {
+  background: repeating-linear-gradient(45deg, var(--marker-mint) 0 6px, transparent 6px 12px);
+  opacity: 0.7;
+}
+.contact-card:nth-child(1):hover { box-shadow: 6px 6px 0 var(--marker-pink); }
+.contact-card:nth-child(2):hover { box-shadow: 6px 6px 0 var(--marker-yellow); }
+.contact-card:nth-child(3):hover { box-shadow: 6px 6px 0 var(--marker-mint); }
+
+/* ---------- Signature ---------- */
+.signature {
+  margin: -30px 0 30px;
+  text-align: right;
+  font-family: 'Caveat', cursive;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transform: rotate(-4deg);
+}
+
+@media (max-width: 600px) {
+  .signature { text-align: center; }
 }
