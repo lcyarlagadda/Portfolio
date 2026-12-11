@@ -308,7 +308,7 @@ window.addEventListener('load', animateOnScroll);
 // ========== HERO SECTION TYPING ANIMATION ==========
 
 document.addEventListener("DOMContentLoaded", () => {
-  const roles = ["Full-stack", "Frontend", "Backend", "Systems"];
+  const roles = ["Full-stack AI", "AI", "Full-stack", "Frontend", "Backend"];
   const element = document.getElementById("typing-role");
   if (!element) return;
   let roleIndex = 0;
