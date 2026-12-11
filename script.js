@@ -14,7 +14,7 @@ function updateFavicon(theme) {
 }
 
 // Check for saved theme preference or default to 'light' mode
-const currentTheme = localStorage.getItem('theme') || 'light';
+const currentTheme = localStorage.getItem('theme') || 'dark';
 document.documentElement.setAttribute('data-theme', currentTheme);
 updateFavicon(currentTheme);
 
