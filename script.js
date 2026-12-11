@@ -469,16 +469,3 @@ console.log(
 console.log(
   "Snooping around the console? I like you already. Let's build something: lcyarlagadda@gmail.com"
 );
-
-// Scroll progress bar
-(() => {
-  const bar = document.querySelector('.scroll-progress');
-  if (!bar) return;
-  const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();

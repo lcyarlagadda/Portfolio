@@ -3441,24 +3441,6 @@ body {
 }
 /* ---------- Quirky cosmetics ---------- */
 
-/* Scroll progress bar */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 4px;
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--accent-primary) 0 8px,
-    var(--accent-secondary) 8px 16px
-  );
-  z-index: 10000;
-  pointer-events: none;
-}
-
 /* Graph-paper hero card */
 .hero-box {
   background-image:
@@ -3689,15 +3671,6 @@ body {
 ::selection {
   background-color: var(--marker);
   color: var(--text-primary);
-}
-
-/* Scroll progress bar: grey with a yellow stripe */
-.scroll-progress {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--accent-primary) 0 8px,
-    var(--marker-solid) 8px 16px
-  );
 }
 
 /* Hero washi tape in yellow */
